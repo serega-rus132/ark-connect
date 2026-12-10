@@ -4,28 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GreenEarth ARK — Connect / Подключение</title>
+</head>
+<body style="background:#0f1115; color:#ffffff; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-align:center; padding:10% 20px; line-height:1.6;">
+    <h2 style="margin-bottom:6px;">Подключение к GreenEarth ARK</h2>
+    <h3 style="margin-top:0; color:#a0a8b8; font-weight:normal;">Connecting to GreenEarth ARK</h3>
+    <div id="box" style="max-width:520px; margin:25px auto; background:#181b22; padding:24px; border-radius:12px; border:1px solid #2a2f3d;"></div>
+
     <script>
         const params = new URLSearchParams(window.location.search);
         const ip = params.get('ip');
-        const steamUrl = (ip && /^[0-9.:]+$/.test(ip)) ? "steam://run/346110//+connect%20" + ip : null;
-        if (steamUrl) {
-            window.location.href = steamUrl;
-        }
-    </script>
-</head>
-<body style="background:#0f1115; color:#ffffff; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-align:center; padding:12% 20px; line-height:1.6;">
-    <h2 style="margin-bottom:8px;">Запуск ARK: Survival Evolved...</h2>
-    <h3 style="margin-top:0; color:#a0a8b8; font-weight:normal;">Launching ARK: Survival Evolved...</h3>
-    <div id="manual" style="margin-top:24px; font-size:16px;"></div>
-    <script>
-        const box = document.getElementById('manual');
-        if (steamUrl) {
-            box.innerHTML = 
-                '<p>Если Steam не открылся автоматически, <a href="' + steamUrl + '" style="color:#4da6ff; text-decoration:none; font-weight:bold;">нажмите сюда</a>.</p>' +
-                '<p style="color:#a0a8b8;">If Steam did not launch automatically, <a href="' + steamUrl + '" style="color:#4da6ff; text-decoration:none; font-weight:bold;">click here</a>.</p>' +
-                '<p style="margin-top:20px; font-size:13px; color:#6c7586;">Важно: для автоподключения по ссылке игра ARK должна быть закрыта перед нажатием.<br>Note: ARK must be closed before clicking the link for auto-connect to work.</p>';
+        const box = document.getElementById('box');
+
+        if (ip && /^[0-9.:]+$/.test(ip)) {
+            const parts = ip.split(':');
+            const host = parts[0];
+            const queryPort = parseInt(parts[1], 10);
+            const gamePort = queryPort - 2;
+            const consoleCmd = `open ${host}:${gamePort}`;
+
+            navigator.clipboard?.writeText(consoleCmd).catch(() => {});
+            window.location.href = `steam://connect/${ip}`;
+
+            box.innerHTML = `
+                <p style="color:#4ade80; font-weight:bold; margin-top:0;">✔ Команда для консоли скопирована: <code style="background:#0f1115; padding:3px 8px; border-radius:4px;">${consoleCmd}</code></p>
+                <p style="font-size:14px; color:#cbd5e1;">Если Steam выдал ошибку <b>«неверный номер приложения»</b> (из-за кроссплея с Epic):</p>
+                <a href="steam://rungameid/346110" style="display:inline-block; margin:10px 0; padding:12px 24px; background:#2563eb; color:#fff; text-decoration:none; border-radius:8px; font-weight:bold;">Запустить ARK / Launch ARK</a>
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:0;">В меню игры нажмите <b>Tab</b> и вставьте команду (<b>Ctrl + V</b>) → <b>Enter</b>.<br>In main menu press <b>Tab</b> and paste (<b>Ctrl + V</b>) → <b>Enter</b>.</p>
+            `;
         } else {
-            box.innerHTML = '<p style="color:#ff6b6b;">Ошибка: не указан IP сервера. / Error: Server IP is missing.</p>';
+            box.innerHTML = '<p style="color:#f87171;">Ошибка: не указан IP сервера. / Error: Server IP is missing.</p>';
         }
     </script>
 </body>
