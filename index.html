@@ -7,8 +7,9 @@
     <script>
         const params = new URLSearchParams(window.location.search);
         const ip = params.get('ip');
-        if (ip && /^[0-9.:]+$/.test(ip)) {
-            window.location.href = "steam://connect/" + ip;
+        const steamUrl = (ip && /^[0-9.:]+$/.test(ip)) ? "steam://run/346110//+connect%20" + ip : null;
+        if (steamUrl) {
+            window.location.href = steamUrl;
         }
     </script>
 </head>
@@ -18,10 +19,11 @@
     <div id="manual" style="margin-top:24px; font-size:16px;"></div>
     <script>
         const box = document.getElementById('manual');
-        if (ip && /^[0-9.:]+$/.test(ip)) {
+        if (steamUrl) {
             box.innerHTML = 
-                '<p>Если Steam не открылся автоматически, <a href="steam://connect/' + ip + '" style="color:#4da6ff; text-decoration:none; font-weight:bold;">нажмите сюда</a>.</p>' +
-                '<p style="color:#a0a8b8;">If Steam did not launch automatically, <a href="steam://connect/' + ip + '" style="color:#4da6ff; text-decoration:none; font-weight:bold;">click here</a>.</p>';
+                '<p>Если Steam не открылся автоматически, <a href="' + steamUrl + '" style="color:#4da6ff; text-decoration:none; font-weight:bold;">нажмите сюда</a>.</p>' +
+                '<p style="color:#a0a8b8;">If Steam did not launch automatically, <a href="' + steamUrl + '" style="color:#4da6ff; text-decoration:none; font-weight:bold;">click here</a>.</p>' +
+                '<p style="margin-top:20px; font-size:13px; color:#6c7586;">Важно: для автоподключения по ссылке игра ARK должна быть закрыта перед нажатием.<br>Note: ARK must be closed before clicking the link for auto-connect to work.</p>';
         } else {
             box.innerHTML = '<p style="color:#ff6b6b;">Ошибка: не указан IP сервера. / Error: Server IP is missing.</p>';
         }
