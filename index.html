@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenEarth ARK — Connect / Подключение</title>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const ip = params.get('ip');
+        if (ip && /^[0-9.:]+$/.test(ip)) {
+            window.location.href = "steam://connect/" + ip;
+        }
+    </script>
+</head>
+<body style="background:#0f1115; color:#ffffff; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-align:center; padding:12% 20px; line-height:1.6;">
+    <h2 style="margin-bottom:8px;">Запуск ARK: Survival Evolved...</h2>
+    <h3 style="margin-top:0; color:#a0a8b8; font-weight:normal;">Launching ARK: Survival Evolved...</h3>
+    <div id="manual" style="margin-top:24px; font-size:16px;"></div>
+    <script>
+        const box = document.getElementById('manual');
+        if (ip && /^[0-9.:]+$/.test(ip)) {
+            box.innerHTML = 
+                '<p>Если Steam не открылся автоматически, <a href="steam://connect/' + ip + '" style="color:#4da6ff; text-decoration:none; font-weight:bold;">нажмите сюда</a>.</p>' +
+                '<p style="color:#a0a8b8;">If Steam did not launch automatically, <a href="steam://connect/' + ip + '" style="color:#4da6ff; text-decoration:none; font-weight:bold;">click here</a>.</p>';
+        } else {
+            box.innerHTML = '<p style="color:#ff6b6b;">Ошибка: не указан IP сервера. / Error: Server IP is missing.</p>';
+        }
+    </script>
+</body>
+</html>
